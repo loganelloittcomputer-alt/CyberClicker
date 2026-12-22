@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>Cyber Clicker — Mine, Upgrade & Ascend</title>
+<style>
+:root{--bg:#080b18;--panel:#10172a;--line:#263957;--cyan:#55f4ff;--pink:#ff4edb;--gold:#ffd76a;--muted:#8da5c4;--green:#76ffb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#192b4b 0,#080b18 55%);color:#eaf6ff;font:14px/1.45 system-ui,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;background:#17243c;border:1px solid #355274;border-radius:9px;padding:9px 13px;cursor:pointer;transition:.18s}button:hover{border-color:var(--cyan);background:#203452}button:disabled{opacity:.4;cursor:not-allowed}
+header{padding:18px 22px;border-bottom:1px solid #263957;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#090f20dd}
+.logo{font-weight:900;letter-spacing:3px;font-size:21px;color:var(--cyan);text-shadow:0 0 15px #1ceaff}.logo small{display:block;font-size:10px;letter-spacing:4px;color:#91a9c8;font-weight:600}
+.resources{display:flex;gap:9px;flex-wrap:wrap}.resource{background:#111c31;border:1px solid #29435f;border-radius:10px;padding:8px 12px;min-width:115px}.resource b{display:block;color:var(--cyan);font-size:17px;font-variant-numeric:tabular-nums}.resource span{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+main{max-width:1320px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.8fr);gap:16px}
+.panel{background:linear-gradient(145deg,#121d33ed,#0d1426f2);border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 35px #0005;overflow:hidden}.panel-head{padding:13px 16px;border-bottom:1px solid #263957;display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head h2{font-size:12px;letter-spacing:2px;margin:0;color:#a8c8e8}.arena{position:relative;min-height:520px;background:radial-gradient(ellipse at center,#142b46 0,#081222 55%,#050a15 100%);overflow:hidden}
+#space{width:100%;height:520px;display:block;touch-action:pan-y}.zoom{position:absolute;right:12px;top:12px;z-index:2;display:flex;gap:5px;background:#07101dcc;padding:6px;border:1px solid #355274;border-radius:10px}.zoom button{padding:6px 10px;min-width:36px}
+.arena-bottom{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}.arena-bottom>*{pointer-events:auto}.mine{background:#14263ee8;border:1px solid #3d6b8c;padding:10px 14px}.mine strong{color:var(--cyan)}.hint{font-size:11px;color:#91a9c8;text-align:right;text-shadow:0 2px 5px #000}
+.core-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 15px;border-top:1px solid #263957}.core-actions button:first-child{background:linear-gradient(135deg,#14516a,#16355a);border-color:#39ddeb}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;padding:12px;border-bottom:1px solid #263957}.tab{font-size:11px;letter-spacing:1px;font-weight:800;padding:9px 10px}.tab.active{color:#06121e;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 16px #55f4ff55}
+.content{padding:14px;max-height:620px;overflow:auto}.section-title{color:var(--cyan);letter-spacing:1.8px;font-size:12px;margin:3px 0 12px}.item{border:1px solid #273b59;background:#111c30;border-radius:11px;padding:11px;margin-bottom:9px}.item-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.item h3{margin:0 0 4px;font-size:13px}.item p{margin:3px 0;color:#91a9c8;font-size:11px}.price{color:var(--gold);white-space:nowrap;font-weight:700}.item button{margin-top:8px;font-size:11px}.bar{height:5px;background:#26354d;border-radius:5px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2bd6ed,#bd65ff)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}.stat{background:#0c1528;border:1px solid #233852;border-radius:9px;padding:9px}.stat span{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}.stat b{color:#e9faff;font-size:14px}
+.greenhouse{background:linear-gradient(160deg,#29132e,#102337 48%,#111b2d);border:1px solid #7b4c89;border-radius:13px;padding:12px;margin-bottom:12px;position:relative;overflow:hidden}.greenhouse:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(60deg,transparent 0 45px,#4bd9e80c 46px 47px),linear-gradient(180deg,#ff4edb0b,#48efff0c);pointer-events:none}.greenhouse>*{position:relative}.dome{height:95px;border:2px solid #60e9ee66;border-bottom:0;border-radius:100px 100px 0 0;background:linear-gradient(180deg,#ff4edb20,#50edff09);position:relative;margin:9px 5px 0;overflow:hidden}.dome:before,.dome:after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#65efff55;left:33%}.dome:after{left:66%}.horizon{position:absolute;bottom:0;left:0;right:0;height:22px;background:linear-gradient(0deg,#8e3a43,#a84b4a55);clip-path:polygon(0 55%,18% 25%,38% 60%,60% 12%,80% 50%,100% 18%,100% 100%,0 100%)}.growlight{position:absolute;top:17px;left:13%;right:13%;height:3px;background:var(--pink);box-shadow:0 0 12px 4px #ff4edb88,0 0 25px #50f6ff66}.pods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pod{border:1px solid #355a70;background:linear-gradient(145deg,#14283b,#11182a);border-radius:9px;padding:9px}.pod .plant{font-size:19px}.pod h3{font-size:12px;margin:3px 0}.pod p{font-size:10px;color:#9ab0c9;margin:2px 0}.care{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}.care button{padding:5px 7px;font-size:10px}.care button.ready{border-color:#ff6ddd;color:#ffb6f0}
+footer{text-align:center;color:#627b9d;font-size:10px;padding:20px}
+@media(max-width:850px){main{grid-template-columns:1fr}.content{max-height:none}.arena{min-height:420px}#space{height:420px}}@media(max-width:480px){header{padding:13px}.resource{min-width:95px;padding:6px 8px}.resource b{font-size:14px}main{padding:10px}.arena{min-height:360px}#space{height:360px}.pods{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CYBER CLICKER<small>PLANETARY MINING SYSTEM</small></div>
+ <div class="resources">
+  <div class="resource"><span>CYBER</span><b id="cyber">0</b></div>
+  <div class="resource"><span>CRYSTALS</span><b id="crystals">0</b></div>
+  <div class="resource"><span>STARDUST</span><b id="dust">0</b></div>
+ </div>
+</header>
+<main>
+ <section class="panel">
+  <div class="panel-head"><h2>✦ SOLAR SYSTEM / CORE ARENA</h2><span id="stageLabel" style="color:var(--gold);font-size:11px">RED · 1 / 30</span></div>
+  <div class="arena">
+   <div class="zoom"><button id="zoomOut" title="Zoom out">−</button><button id="zoomReset" title="Reset zoom">100%</button><button id="zoomIn" title="Zoom in">+</button></div>
+   <canvas id="space" aria-label="Interactive solar system visualization"></canvas>
+   <div class="arena-bottom"><button class="mine" id="mineBtn">⛏ <strong>DRILL CORE</strong></button><div class="hint">Click to mine · Wheel to zoom<br><span id="coreState">CORE STABLE</span></div></div>
+  </div>
+  <div class="core-actions"><button id="unlockBtn">UNLOCK NEXT PLANET</button><button id="prestigeBtn">PRESTIGE</button><button id="ascendBtn">ASCEND</button><span style="font-size:11px;color:#8da5c4;align-self:center" id="clickInfo">+1 CYBER / click</span></div>
+ </section>
+ <section class="panel">
+  <div class="tabs">
+   <button class="tab active" data-tab="upgrade">UPGRADE</button><button class="tab" data-tab="prestige">PRESTIGE</button><button class="tab" data-tab="ascend">ASCEND</button><button class="tab" data-tab="planets">PLANETS</button><button class="tab" data-tab="greenhouse">GREENHOUSE</button>
+  </div>
+  <div class="content" id="content"></div>
+ </section>
+</main>
+<footer>CYBER CLICKER · Progress is saved automatically in this browser · GitHub Pages ready</footer>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const stages=[
+['Red','#f0444c'],['Orange','#ff923b'],['Yellow','#ffe45b'],['Green','#56e58b'],['Blue','#4d9eff'],['Indigo','#6257db'],['Violet','#b36bff'],
+['Asteroid Belt 1','#9babbc'],['Black','#526074'],['White','#e8f4ff'],['Brown','#a66d4c'],['Pink','#ff83c5'],['Gray','#9aa6b7'],['Silver','#c6d7e7'],['Gold','#ffc84d'],
+['Asteroid Belt 2','#aab6c8'],['Red Prismatic','#ff5d8d'],['Orange Prismatic','#ffae4c'],['Yellow Prismatic','#fff27a'],['Green Prismatic','#7affac'],['Blue Prismatic','#65dcff'],['Indigo Prismatic','#8790ff'],['Violet Prismatic','#df91ff'],
+['Asteroid Belt 3','#d1d9e8'],['Black Prismatic','#8d9bad'],['White Prismatic','#ffffff'],['Brown Prismatic','#d19a76'],['Pink Prismatic','#ffb0df'],['Gray Prismatic','#c2d1df'],['Silver Prismatic','#e7f3ff'],['Gold Prismatic','#ffe27b']
+];
+// 30 planet stages: belts are visual milestones, not planets. Sequence has 31 entries; all are retained.
+const planetStages=stages.filter(s=>!s[0].startsWith('Asteroid'));
+const defaultState=()=>({cyber:0,crystals:0,dust:0,click:1,auto:0,aware:0,unlocked:0,prestige:0,ascend:0,zoom:1,greenhouse:[],care:{},last:Date.now(),heat:0,core:100});
+let s=defaultState();
+const finite=n=>Number.isFinite(n)?Math.max(0,Math.min(n,1e300)):0;
+function clean(obj){if(typeof obj==='number')return finite(obj);if(Array.isArray(obj))return obj.map(clean);if(obj&&typeof obj==='object'){let o={};for(const k of Object.keys(obj))o[k]=clean(obj[k]);return o}return obj}
+function load(){try{let raw=localStorage.getItem('cyber-clicker-save-v1');if(raw){let p=JSON.parse(raw);s={...defaultState(),...clean(p)};s.unlocked=Math.max(0,Math.min(planetStages.length-1,Math.floor(s.unlocked)));s.greenhouse=Array.isArray(s.greenhouse)?s.greenhouse.filter(x=>Number.isInteger(x)&&x>=0&&x<=s.unlocked):[]}}catch(e){s=defaultState()}}
+function save(){try{const safe=clean(s);localStorage.setItem('cyber-clicker-save-v1',JSON.stringify(safe))}catch(e){/* storage can be disabled; game remains playable */}}
+function fmt(n){n=finite(n);if(n<1000)return n.toFixed(n<10?1:0);const units=['K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];let i=-1;while(n>=1000&&i<units.length-1){n/=1000;i++}return n.toFixed(2)+units[i]}
+function beltBefore(index){return index>=23?3:index>=15?2:index>=7?1:0}
+function stageName(i){return planetStages[Math.max(0,Math.min(i,planetStages.length-1))][0]}
+function beltCount(){return stages.slice(0,stages.findIndex(x=>x[0]===stageName(s.unlocked))+1).filter(x=>x[0].startsWith('Asteroid')).length}
+function isUnstable(){return s.core<35||s.heat>85}
+function mine(){let gain=s.click*(1+s.prestige*.15+s.ascend*.3);s.cyber=finite(s.cyber+gain);s.heat=Math.min(120,s.heat+2.4);s.core=Math.max(0,s.core-1.8);if(Math.random()<.08)s.dust=finite(s.dust+.1);update()}
+function addBurst(i,mult=1){let tier=Math.pow(1.55,i);let c=finite((2+tier*.7)*mult),d=finite((.6+tier*.12)*mult),cy=finite((4+tier*1.8)*mult);s.crystals=finite(s.crystals+c);s.dust=finite(s.dust+d);s.cyber=finite(s.cyber+cy);return [c,d,cy]}
+function autoRate(){return s.auto*(1+s.aware*.16)*(isUnstable()&&s.aware>0?0:1)}
+function yieldRate(i){return (1+i*.45)*(1+i*.09)*(1+s.prestige*.12+s.ascend*.22)}
+function render(){
+ $('cyber').textContent=fmt(s.cyber);$('crystals').textContent=fmt(s.crystals);$('dust').textContent=fmt(s.dust);
+ $('stageLabel').textContent=stageName(s.unlocked).toUpperCase()+' · '+(s.unlocked+1)+' / '+planetStages.length;
+ $('clickInfo').textContent='+'+fmt(s.click)+' CYBER / click';
+ $('coreState').textContent=isUnstable()?'CORE UNSTABLE · AUTO-CLICKERS '+(s.aware?'PAUSED':'ACTIVE'):'CORE STABLE';
+ $('coreState').style.color=isUnstable()?'#ffc56b':'#78ffba';
+ $('unlockBtn').textContent=s.unlocked===planetStages.length-1?'GOLD PRISMATIC · FINAL STAGE':'UNLOCK '+stageName(s.unlocked+1).toUpperCase();
+ $('unlockBtn').disabled=s.unlocked===planetStages.length-1||s.cyber<unlockCost();
+ $('prestigeBtn').textContent='PRESTIGE · '+fmt(prestigeReward())+' STARDUST';
+ $('ascendBtn').textContent='ASCEND · '+fmt(ascendReward())+' CRYSTALS';
+ renderTab();draw();
+}
+function unlockCost(){return 100*Math.pow(3.15,s.unlocked)}
+function prestigeReward(){return Math.floor(Math.sqrt(s.cyber/5000))}
+function ascendReward(){return Math.floor(Math.sqrt(s.dust/30))}
+const upgrades=[
+{name:'Reinforced Drill',desc:'Increase CYBER earned per click.',cost:30,resource:'cyber',buy:()=>s.click*=1.65},
+{name:'Mining Drones',desc:'Autonomous mining while the core is stable.',cost:120,resource:'cyber',buy:()=>s.auto++},
+{name:'Aware Auto-Clickers',desc:"More aware when the core's power goes down—when it's losing power, they automatically stop mining.",cost:450,resource:'cyber',buy:()=>s.aware++},
+{name:'Core Cooling Matrix',desc:'Recover core power faster and reduce heat buildup.',cost:300,resource:'cyber',buy:()=>s.core=Math.min(100,s.core+35)}
+];
+function renderTab(){
+let tab=document.querySelector('.tab.active').dataset.tab,el=$('content');el.innerHTML='';
+const stats=`<div class="stats"><div class="stat"><span>CLICK POWER</span><b>${fmt(s.click)} CYBER</b></div><div class="stat"><span>AUTO MINERS</span><b>${s.auto} · ${fmt(autoRate())}/s</b></div><div class="stat"><span>CORE POWER</span><b>${Math.floor(s.core)}%</b><div class="bar"><i style="width:${s.core}%"></i></div></div><div class="stat"><span>CORE HEAT</span><b>${Math.floor(s.heat)}%</b><div class="bar"><i style="width:${Math.min(100,s.heat)}%"></i></div></div></div>`;
+ if(tab==='upgrade'){el.innerHTML='<div class="section-title">MINING SYSTEM UPGRADES</div>'+stats;upgrades.forEach((u,i)=>{let cost=u.cost*Math.pow(i===2?2.4:1.8,i===1?s.auto:i===2?s.aware:Math.max(0,Math.floor(Math.log2(s.click)/.7)));let owned=i===1?s.auto:i===2?s.aware:0;el.innerHTML+=`<div class="item"><div class="item-top"><div><h3>${u.name} ${i===2?'◈':''}</h3><p>${u.desc}</p>${i===2?'<p>Higher levels react faster and improve active mining efficiency.</p>':''}</div><span class="price">${fmt(cost)} CYBER</span></div><button data-up="${i}" ${s.cyber<cost?'disabled':''}>PURCHASE ${owned?'· LV '+owned:''}</button></div>`})}
+ if(tab==='prestige'){el.innerHTML='<div class="section-title">PRESTIGE PROTOCOL</div>'+stats+`<div class="item"><h3>Reboot the mining network</h3><p>Reset CYBER and click power in exchange for permanent Stardust. Stardust strengthens future production.</p><p class="price">Reward: ${fmt(prestigeReward())} STARDUST</p><button id="doPrestige" ${prestigeReward()<1?'disabled':''}>INITIATE PRESTIGE</button></div>`}
+ if(tab==='ascend'){el.innerHTML='<div class="section-title">ASCENSION CHAMBER</div>'+stats+`<div class="item"><h3>Transcend the system</h3><p>Convert accumulated Stardust into Crystals and gain a permanent production multiplier.</p><p class="price">Reward: ${fmt(ascendReward())} CRYSTALS</p><button id="doAscend" ${ascendReward()<1?'disabled':''}>ASCEND</button></div>`}
+ if(tab==='planets'){el.innerHTML='<div class="section-title">PLANETARY DISCOVERY · '+(s.unlocked+1)+' / '+planetStages.length+'</div><p style="color:#91a9c8;font-size:11px">Unlock each planet in exact sequence. Asteroid belts appear between the specified planetary groups and never replace a planet.</p>';planetStages.forEach((p,i)=>{let open=i<=s.unlocked;el.innerHTML+=`<div class="item"><div class="item-top"><h3 style="color:${p[1]}">${String(i+1).padStart(2,'0')} · ${p[0]}</h3><span>${open?'UNLOCKED':'LOCKED'}</span></div><p>${open?'Available for greenhouse placement.':'Unlock previous stages to reveal this world.'}</p>${open?`<button data-place="${i}">${s.greenhouse.includes(i)?'REMOVE FROM GREENHOUSE':'PLACE IN GREENHOUSE'}</button>`:''}</div>`})}
+ if(tab==='greenhouse'){el.innerHTML=`<div class="section-title">GREENHOUSE · MARTIAN BIODOME SANCTUARY</div><div class="greenhouse"><div style="font-size:10px;letter-spacing:2px;color:#ff9adf">MARS COLONY // BIODOME 01</div><div class="dome"><div class="growlight"></div><div class="horizon"></div></div><p style="font-size:10px;color:#b9d5e8">GEODESIC GLASS · AIRLOCK SEALED · HYDROPONIC LED ARRAY</p><p style="font-size:11px;color:#9fb6d0">Only planets placed in biodome pods generate Crystals. Orbiting planets do not passively produce resources.</p></div><div class="stats"><div class="stat"><span>OCCUPIED PODS</span><b>${s.greenhouse.length} / ${planetStages.length}</b></div><div class="stat"><span>CRYSTAL OUTPUT</span><b>${fmt(s.greenhouse.reduce((a,i)=>a+yieldRate(i),0))}/s</b></div></div><div class="section-title">HYDROPONIC PLANTER PODS</div>`;if(!s.greenhouse.length)el.innerHTML+='<div class="item"><h3>No planets installed</h3><p>Unlock planets, then place them from the PLANETS tab to begin crystal cultivation.</p></div>';s.greenhouse.forEach(i=>{let p=planetStages[i],ready=Date.now()-(s.care[i]||0)>18000;el.innerHTML+=`<div class="pod"><div class="item-top"><div><div class="plant">🪴</div><h3 style="color:${p[1]}">${p[0]}</h3><p>Crystal yield: ${fmt(yieldRate(i))}/s · ${ready?'CARE REQUESTED':'THRIVING'}</p></div><span style="color:${ready?'#ff9de8':'#7dffbd'}">${ready?'● CARE':'● OK'}</span></div><div class="bar"><i style="width:${ready?100:55}%;background:linear-gradient(90deg,#ff4edb,#50efff)"></i></div><div class="care"><button class="${ready?'ready':''}" data-care="${i}" data-kind="mist">💧 Hydro-Mist</button><button class="${ready?'ready':''}" data-care="${i}" data-kind="gel">🧬 Nutrient Gel</button><button class="${ready?'ready':''}" data-care="${i}" data-kind="harmonic">〰 Harmonic Emitter</button><button data-remove="${i}">REMOVE</button></div></div>`})}
+}
+$('content').addEventListener('click',e=>{
+let b=e.target.closest('button');if(!b)return;
+if(b.dataset.up!==undefined){let i=+b.dataset.up,u=upgrades[i],cost=u.cost*Math.pow(i===2?2.4:1.8,i===1?s.auto:i===2?s.aware:Math.max(0,Math.floor(Math.log2(s.click)/.7)));if(s.cyber>=cost){s.cyber-=cost;u.buy();if(i===3)s.heat=Math.max(0,s.heat-20);}}
+if(b.dataset.place!==undefined){let i=+b.dataset.place;if(s.greenhouse.includes(i))s.greenhouse=s.greenhouse.filter(x=>x!==i);else if(s.greenhouse.length<12)s.greenhouse.push(i)}
+if(b.dataset.remove!==undefined){let i=+b.dataset.remove;s.greenhouse=s.greenhouse.filter(x=>x!==i)}
+if(b.dataset.care!==undefined){let i=+b.dataset.care,kind=b.dataset.kind;let mult=kind==='harmonic'?2.2:kind==='gel'?1.65:1.25;let [c,d,cy]=addBurst(i,mult);s.care[i]=Date.now();s.crystals=finite(s.crystals+c+yieldRate(i)*4);s.dust=finite(s.dust+d);s.cyber=finite(s.cyber+cy);toast(`CARE COMPLETE · +${fmt(c+yieldRate(i)*4)} CRYSTALS`)}
+if(b.id==='doPrestige'){let r=prestigeReward();if(r>0){s.dust=finite(s.dust+r);s.cyber=0;s.click=1;s.auto=0;s.heat=0;s.core=100}}
+if(b.id==='doAscend'){let r=ascendReward();if(r>0){s.crystals=finite(s.crystals+r);s.dust=0;s.prestige++;s.cyber=0;s.click=1;s.auto=0;s.heat=0;s.core=100}}
+update();
+});
+function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102d3b;border:1px solid #55f4ff;color:#c9fbff;padding:10px 15px;border-radius:9px;z-index:9';document.body.append(t)}t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',1800)}
+function update(){render();save()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderTab()}));
+$('mineBtn').onclick=mine;
+$('unlockBtn').onclick=()=>{let cost=unlockCost();if(s.unlocked<planetStages.length-1&&s.cyber>=cost){s.cyber-=cost;s.unlocked++;s.core=100;toast('PLANET UNLOCKED · '+stageName(s.unlocked));update()}};
+$('prestigeBtn').onclick=()=>document.querySelector('[data-tab="prestige"]').click();
+$('ascendBtn').onclick=()=>document.querySelector('[data-tab="ascend"]').click();
+let canvas=$('space'),ctx=canvas.getContext('2d'),zoom=1;
+function setZoom(z){zoom=Math.max(.45,Math.min(2.6,z));s.zoom=zoom;$('zoomReset').textContent=Math.round(zoom*100)+'%';draw();save()}
+$('zoomIn').onclick=()=>setZoom(zoom*1.18);$('zoomOut').onclick=()=>setZoom(zoom/1.18);$('zoomReset').onclick=()=>setZoom(1);
+canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.91))},{passive:false});
+function draw(){
+let w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)){canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+let cx=w/2,cy=h/2;ctx.save();ctx.translate(cx,cy);ctx.scale(zoom,zoom);
+let time=Date.now()/1000;
+for(let j=0;j<100;j++){let x=Math.sin(j*91.1)*w*.5,y=Math.cos(j*17.7)*h*.5;ctx.fillStyle=`rgba(160,210,255,${.15+(j%5)*.08})`;ctx.fillRect(x,y,1.2,1.2)}
+// colored orbital rings
+let count=s.unlocked+1;for(let i=0;i<count;i++){let p=planetStages[i],r=54+i*12.3;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle=p[1]+'55';ctx.lineWidth=1.3;ctx.stroke();let a=time*(.18+i*.008)+i*2.4;let x=Math.cos(a)*r,y=Math.sin(a)*r;ctx.beginPath();ctx.arc(x,y,3.3+(i/planetStages.length)*2,0,Math.PI*2);ctx.fillStyle=p[1];ctx.shadowColor=p[1];ctx.shadowBlur=9;ctx.fill();ctx.shadowBlur=0}
+// belts: enormous circular outer rocky rings, each beyond every planet orbit
+for(let b=1;b<=3;b++){if(b>beltCount())continue;let r=150+(b-1)*50;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle='#9db8cf35';ctx.lineWidth=2;ctx.setLineDash([3,7]);ctx.stroke();ctx.setLineDash([]);for(let k=0;k<95;k++){let a=k/95*Math.PI*2+time*(b%2?-.09:.07),rr=r+Math.sin(k*7.3)*5;let x=Math.cos(a)*rr,y=Math.sin(a)*rr,size=1.7+(k%4)*.65;ctx.save();ctx.translate(x,y);ctx.rotate(a+time*.5);ctx.fillStyle=['#a7b5c8','#6e829c','#d1c7ad','#73899e'][k%4];ctx.beginPath();ctx.moveTo(-size,-size*.6);ctx.lineTo(size*.8,-size);ctx.lineTo(size*1.2,size*.2);ctx.lineTo(-size*.5,size);ctx.closePath();ctx.fill();ctx.restore()}}
+// core and little drones
+let grd=ctx.createRadialGradient(0,0,5,0,0,44);grd.addColorStop(0,'#efffff');grd.addColorStop(.2,'#54f5ff');grd.addColorStop(.65,'#167ca6');grd.addColorStop(1,'#10264a');ctx.fillStyle=grd;ctx.shadowColor='#35eaff';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(0,0,26,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#d9ffff';ctx.font='bold 8px system-ui';ctx.textAlign='center';ctx.fillText('CORE',0,3);
+for(let i=0;i<s.auto;i++){let a=time*(isUnstable()&&s.aware>0?.2:.8)+i*2.4,r=45+(isUnstable()&&s.aware>0?12:0);let x=Math.cos(a)*r,y=Math.sin(a)*r;ctx.fillStyle=isUnstable()&&s.aware>0?'#ffbd62':'#55f4ff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=9;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#b6e9ff';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(a)*8,y-Math.sin(a)*8);ctx.stroke()}
+ctx.restore();
+}
+let lastTick=Date.now();setInterval(()=>{let now=Date.now(),dt=Math.min(2,(now-lastTick)/1000);lastTick=now;
+let rate=autoRate();s.cyber=finite(s.cyber+rate*dt);if(rate>0){s.heat=Math.min(120,s.heat+rate*.025*dt);s.core=Math.max(0,s.core-rate*.015*dt)}
+if(s.core<100)s.core=Math.min(100,s.core+dt*(s.aware?12:7));s.heat=Math.max(0,s.heat-dt*5);
+let crystalRate=s.greenhouse.reduce((a,i)=>a+yieldRate(i),0);s.crystals=finite(s.crystals+crystalRate*dt);
+if(Math.random()<.012){s.dust=finite(s.dust+.01)}
+if(Math.floor(now/1000)!==Math.floor((now-dt*1000)/1000)){render();save()}else{$('cyber').textContent=fmt(s.cyber);$('crystals').textContent=fmt(s.crystals);$('dust').textContent=fmt(s.dust);$('coreState').textContent=isUnstable()?'CORE UNSTABLE · AUTO-CLICKERS '+(s.aware?'PAUSED':'ACTIVE'):'CORE STABLE';$('coreState').style.color=isUnstable()?'#ffc56b':'#78ffba';}
+draw();
+},100);
+load();zoom=Math.max(.45,Math.min(2.6,s.zoom||1));$('zoomReset').textContent=Math.round(zoom*100)+'%';render();window.addEventListener('resize',draw);window.addEventListener('beforeunload',save);
+})();
+</script>
+</body>
+</html>
